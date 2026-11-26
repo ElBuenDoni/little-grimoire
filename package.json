@@ -1,5 +1,5 @@
 {
-  "name": "next-custom-template",
+  "name": "little-grimoire",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
@@ -35,5 +35,5 @@
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "pnpm@12.23.0"
 }
