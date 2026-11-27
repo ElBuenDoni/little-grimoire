@@ -1,15 +1,14 @@
-import { List } from "./components/list";
-import { API } from "./constants";
-import { fetchData } from "./lib/fetchData";
-import { SpellList } from "./types";
+import { Suspense } from "react";
+import SpellsList from "./components/SpellsList";
+import Loading from "./components/Loading";
 
-export default async function Page() {
-  const { results, count } = await fetchData<SpellList>(API);
-
+export default function Page() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-24">
-      Number of spells: {count}
-      <List spells={results} />
-    </main>
+    <>
+      <h1 className="text-3xl font-bold mb-4">Spell List</h1>
+      <Suspense fallback={<Loading />}>
+        <SpellsList />
+      </Suspense>
+    </>
   );
 }

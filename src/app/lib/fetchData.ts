@@ -1,8 +1,25 @@
-export const fetchData = async <T>(api: string): Promise<T> => {
+import z from "zod";
+import { FetchResult } from "./../types";
+
+export const fetchData = async <T>(
+  api: string,
+  schema: z.ZodType<T>,
+): Promise<FetchResult<T>> => {
   const res = await fetch(api);
+
   if (!res.ok) {
-    throw new Error(`HTTP error! status: ${res.status}`);
+    return {
+      success: false,
+      error: {
+        code: "custom",
+        message: `HTTP error! status: ${res.status}`,
+      },
+    };
   }
   const data = await res.json();
-  return data as T;
+  const parsedData = schema.safeParse(data);
+  if (!parsedData.success) {
+    return { success: false, error: parsedData.error };
+  }
+  return { success: true, data: parsedData.data };
 };

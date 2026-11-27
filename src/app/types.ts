@@ -1,11 +1,13 @@
-export type SpellList = {
-  count: number;
-  results: SpellInfo[];
-};
+import z from "zod";
+import { spellListSchema, spellSchema } from "./schemas";
 
-export type SpellInfo = {
-  index: string;
-  name: string;
-  level: number;
-  url: string;
-};
+export type SpellList = z.infer<typeof spellListSchema>;
+
+export type SpellInfo = z.infer<typeof spellSchema>;
+
+export type FetchResult<T> =
+  | { success: true; data: T }
+  | {
+      success: false;
+      error: z.ZodError | { code: "custom"; message: string };
+    };
