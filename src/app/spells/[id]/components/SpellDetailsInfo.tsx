@@ -2,6 +2,7 @@ import { API } from "@/app/constants";
 import { fetchData } from "@/app/lib/fetchData";
 import { spellDetailsSchema } from "@/app/schemas";
 import { SpellDetails } from "@/app/types";
+import { notFound } from "next/navigation";
 
 export default async function SpellDetailsInfo({
   params,
@@ -15,6 +16,9 @@ export default async function SpellDetailsInfo({
     spellDetailsSchema,
   );
   if (!result.success) {
+    if (result.error.kind === "http" && result.error.status === 404) {
+      notFound();
+    }
     console.error("Error fetching data:", result.error);
     return (
       <section className="flex flex-col items-center justify-between p-24">
