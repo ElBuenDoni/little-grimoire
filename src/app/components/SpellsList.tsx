@@ -9,11 +9,9 @@ export default async function SpellsList() {
 
   if (!result.success) {
     console.error("Error fetching data:", result.error);
-    return (
-      <section className="flex flex-col items-center justify-between p-24">
-        <p>We are having some issues. Please, try again later.</p>
-      </section>
-    );
+    throw new Error("Failed to fetch spell data. Please try again later.", {
+      cause: result.error,
+    });
   }
 
   const { results, count } = result.data;
