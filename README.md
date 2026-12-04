@@ -1,95 +1,78 @@
-# next-custom-template
+# Little Grimoire
 
-A minimal Next.js starter with strict TypeScript, Tailwind CSS, [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) and [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html), ready to be used as a GitHub template.
+A small web app to browse **Dungeons & Dragons 5th Edition** spells, built with Next.js and TypeScript on top of the public [D&D 5e API](https://www.dnd5eapi.co/).
 
-_Dependency ranges as of 2026-11-25._
+> Learning project. The goal is to practice TypeScript, React and Next.js (App Router) with a typed and validated data layer.
 
-## What's included
+## Features
 
-| Tool                                          | Version   |
-| --------------------------------------------- | --------- |
-| Next.js (App Router, Turbopack)               | ^16.4.6   |
-| React / React DOM                             | ^19.3.1   |
-| TypeScript (strict mode)                      | ^7.0.2    |
-| Tailwind CSS (via `@tailwindcss/turbopack`)   | ^4.3.5    |
-| Oxlint                                        | ^1.94.0   |
-| Oxlint type-aware backend (`oxlint-tsgolint`) | ^7.0.2008 |
-| Oxfmt                                         | ^0.79.0   |
-| pnpm                                          | 12.21.0   |
+- Spell list with level, in a dark fantasy theme (black, blood red and gold).
+- Spell detail page: description, range, duration, casting time, school, ritual and concentration flags.
+- Proper handling of failures:
+  - Unknown spell → custom `not-found` page.
+  - Network, HTTP or invalid-data errors on the list → error page with a retry button.
 
-It also ships with a neutral home page and root layout (header, main, footer) that you can replace.
+## Tech stack
 
-## Requirements
+- [Next.js](https://nextjs.org/) 16 (App Router, Turbopack, Cache Components enabled)
+- React and TypeScript
+- [Tailwind CSS](https://tailwindcss.com/) 4
+- [Zod](https://zod.dev/) for runtime validation of API responses
+- [Oxlint](https://oxc.rs/docs/guide/usage/linter) and [Oxfmt](https://oxc.rs/) for linting and formatting
+- pnpm, Node 24
 
-- Node.js 24 or newer (the version is pinned in `.nvmrc`)
-- pnpm 12.21.0 (set in `packageManager`; Corepack can install it for you)
+Created from my own Next.js starter template.
 
 ## Getting started
 
-1. Click **Use this template** on GitHub to create a new repository.
-2. Clone it, select the Node.js version and install the dependencies:
+Requirements: Node 24 and pnpm.
 
-   ```bash
-   nvm use
-   pnpm install
-   ```
+```bash
+pnpm install
+pnpm dev
+```
 
-3. Start the development server:
-
-   ```bash
-   pnpm dev
-   ```
-
-4. Open <http://localhost:3000>.
+Open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
-| Script              | Description                                       |
-| ------------------- | ------------------------------------------------- |
-| `pnpm dev`          | Start the development server                      |
-| `pnpm build`        | Create a production build                         |
-| `pnpm start`        | Run the production build                          |
-| `pnpm lint`         | Lint the code with Oxlint                         |
-| `pnpm lint:fix`     | Lint and apply automatic fixes                    |
-| `pnpm lint:types`   | Run Oxlint with type-aware rules (`--type-aware`) |
-| `pnpm type:check`   | Type-check with `tsc --noEmit`                    |
-| `pnpm format`       | Format the code with Oxfmt                        |
-| `pnpm format:check` | Check formatting without changing files           |
-| `pnpm check`        | Run lint, format check, type check and build      |
+| Script              | Description                        |
+| ------------------- | ---------------------------------- |
+| `pnpm dev`          | Start the development server       |
+| `pnpm build`        | Create a production build          |
+| `pnpm start`        | Run the production build           |
+| `pnpm lint`         | Lint with Oxlint                   |
+| `pnpm lint:types`   | Type-aware lint rules              |
+| `pnpm type:check`   | Type-check with TypeScript         |
+| `pnpm format`       | Format with Oxfmt                  |
+| `pnpm format:check` | Check formatting                   |
+| `pnpm check`        | Run all the checks above in one go |
 
-Run `pnpm check` before every commit.
+## How data fetching works
 
-## Configuration
+All API calls go through a single typed helper, `fetchData`, which never throws:
 
-- **Next.js** (`next.config.ts`):
-  - **Cache Components** (`cacheComponents: true`): data fetching is dynamic by default; use the `use cache` directive to opt in to caching.
-  - **Partial Prefetching** (`partialPrefetching: true`): links prefetch the static parts of each route.
-  - **Tailwind CSS** is wired through the `@tailwindcss/turbopack` loader.
-- **TypeScript** (`tsconfig.json`): strict mode, with the `@/*` alias pointing to `./src/*`.
-- **Oxlint** (`oxlint.config.ts`): `correctness` rules as errors, `suspicious` rules as warnings, with the ESLint, TypeScript, Unicorn, Oxc, React, Next.js and jsx-a11y plugins. Type-aware rules are not part of `pnpm lint`; run them separately with `pnpm lint:types`.
-- **Oxfmt** (`oxfmt.config.ts`): `printWidth` set to 80, to match Prettier's default.
-- Oxfmt also sorts the keys of `package.json` by default, so run `pnpm format` after editing it.
-- The project uses `"type": "module"`, so config files that use CommonJS must use the `.cjs` extension.
+- It returns a `FetchResult<T>`: either `{ success: true, data }` or `{ success: false, error }`.
+- `error` is a discriminated union by `kind`: `network`, `http` (with the status code) or `validation` (Zod error).
+- Responses are validated with Zod schemas, and the TypeScript types are inferred from them (`z.infer`), so the schema is the single source of truth.
 
-## Notes
+Components decide what to do with each failure: the detail page calls `notFound()` on a 404, and the list throws so that `error.tsx` takes over.
 
-- `next build` does not run the linter, so run `pnpm lint` yourself.
-- Type-aware linting relies on `oxlint-tsgolint`, which is still in alpha, so it is kept out of the default `pnpm lint`.
-- Oxfmt is a `0.x` package: a plain `pnpm update` only bumps patch versions.
+## Project status
 
-## Keeping the template up to date
+Work in progress.
 
-Before starting a new project, update the dependencies and check that everything still passes:
+- [x] Spell list and detail pages
+- [x] Typed, validated fetch layer
+- [x] 404 and error pages
+- [ ] Style the detail page and add a link back to the list
+- [ ] Unit tests for `fetchData` (Vitest)
+- [ ] Deployment
 
-```bash
-pnpm update
-pnpm update --latest oxfmt
-pnpm up tailwindcss @tailwindcss/turbopack
-pnpm check
-```
+## Credits
 
-Keep `tailwindcss` and `@tailwindcss/turbopack` on the same version.
+Spell data provided by the [D&D 5e API](https://www.dnd5eapi.co/).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](./LICENSE)
