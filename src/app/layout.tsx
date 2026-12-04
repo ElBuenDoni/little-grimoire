@@ -4,11 +4,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Next.js Template",
-    template: "%s | Next.js Template",
+    default: "Little Grimoire",
+    template: "%s | Little Grimoire",
   },
   description:
-    "A minimal Next.js starter with strict TypeScript, Tailwind CSS, Oxlint and Oxfmt.",
+    "Browse Dungeons & Dragons 5th Edition spells and learn their effects, ranges and durations.",
 };
 
 export default function RootLayout({
@@ -19,7 +19,7 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col bg-black font-serif text-neutral-100 antialiased">
         <header className="border-b border-blood">
           <div className="mx-auto w-full max-w-3xl px-6 py-4 text-sm font-semibold tracking-widest text-gold uppercase">
-            Next.js Template
+            Little Grimoire
           </div>
         </header>
         <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
