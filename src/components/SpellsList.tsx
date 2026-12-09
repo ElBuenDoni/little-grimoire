@@ -1,11 +1,8 @@
-import { fetchData } from "@/lib/fetchData";
-import { SpellList } from "@/types";
-import { API } from "@/lib/constants";
-import { spellListSchema } from "@/lib/schemas";
+import { getSpells } from "@/lib/spells";
 import { List } from "@/components/List";
 
 export default async function SpellsList() {
-  const result = await fetchData<SpellList>(API, spellListSchema);
+  const result = await getSpells();
 
   if (!result.success) {
     console.error("Error fetching data:", result.error);

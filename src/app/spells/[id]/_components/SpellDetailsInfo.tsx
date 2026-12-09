@@ -1,8 +1,5 @@
-import { API } from "@/lib/constants";
-import { fetchData } from "@/lib/fetchData";
-import { spellDetailsSchema } from "@/lib/schemas";
-import { SpellDetails } from "@/types";
 import { notFound } from "next/navigation";
+import { getSpell } from "@/lib/spells";
 
 export default async function SpellDetailsInfo({
   params,
@@ -11,10 +8,7 @@ export default async function SpellDetailsInfo({
 }) {
   const { id } = await params;
 
-  const result = await fetchData<SpellDetails>(
-    `${API}/${encodeURIComponent(id)}`,
-    spellDetailsSchema,
-  );
+  const result = await getSpell(id);
   if (!result.success) {
     if (result.error.kind === "http" && result.error.status === 404) {
       notFound();
