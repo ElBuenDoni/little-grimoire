@@ -1,7 +1,7 @@
-import { API } from "@/app/constants";
-import { fetchData } from "@/app/lib/fetchData";
-import { spellDetailsSchema } from "@/app/schemas";
-import { SpellDetails } from "@/app/types";
+import { API } from "@/lib/constants";
+import { fetchData } from "@/lib/fetchData";
+import { spellDetailsSchema } from "@/lib/schemas";
+import { SpellDetails } from "@/types";
 import { notFound } from "next/navigation";
 
 export default async function SpellDetailsInfo({

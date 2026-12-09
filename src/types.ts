@@ -1,5 +1,9 @@
 import z from "zod";
-import { spellDetailsSchema, spellListSchema, spellSchema } from "./schemas";
+import {
+  spellDetailsSchema,
+  spellListSchema,
+  spellSchema,
+} from "@/lib/schemas";
 
 export type SpellList = z.infer<typeof spellListSchema>;
 
