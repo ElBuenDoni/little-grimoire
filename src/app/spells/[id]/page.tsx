@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getSpell } from "@/lib/spells";
-import Loading from "@/components/Loading";
 import SpellDetailsInfo from "./_components/SpellDetailsInfo";
+import SpellDetailsSkeleton from "./_components/SpellDetailsSkeleton";
 
 export async function generateMetadata({
   params,
@@ -19,7 +19,7 @@ export async function generateMetadata({
 
 export default function Page({ params }: PageProps<"/spells/[id]">) {
   return (
-    <Suspense fallback={<Loading />}>
+    <Suspense fallback={<SpellDetailsSkeleton />}>
       <SpellDetailsInfo params={params} />
     </Suspense>
   );

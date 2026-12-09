@@ -1,5 +1,4 @@
-// loading.tsx
-export default function Loading() {
+export default function SpellsListSkeleton() {
   return (
     <output>
       <span className="sr-only">Loading spells…</span>
