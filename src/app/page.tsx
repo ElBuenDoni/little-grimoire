@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import SpellsList from "./components/SpellsList";
-import Loading from "./components/Loading";
+import SpellsList from "@/components/SpellsList";
+import Loading from "@/components/Loading";
 
 export default function Page() {
   return (

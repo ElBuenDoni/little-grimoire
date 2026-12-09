@@ -1,5 +1,5 @@
 import z from "zod";
-import { FetchResult } from "./../types";
+import type { FetchResult } from "@/types";
 
 export const fetchData = async <T>(
   api: string,

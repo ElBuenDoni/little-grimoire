@@ -1,8 +1,6 @@
 import Link from "next/link";
-import type { SpellInfo } from "../types";
-
-const levelLabel = (level: number) =>
-  level === 0 ? "Cantrip" : `Level ${level}`;
+import { levelLabel } from "@/lib/format";
+import type { SpellInfo } from "@/types";
 
 export const List = ({ spells }: { spells: SpellInfo[] }) => (
   <ul className="grid gap-6 sm:grid-cols-2">
