@@ -10,11 +10,10 @@ export async function generateMetadata({
 }: PageProps<"/spells/[id]">): Promise<Metadata> {
   const { id } = await params;
   const result = await getSpell(id);
-  if (!result.success) return {};
 
-  const summary = result.data.desc[0];
+  const summary = result.desc[0];
   return {
-    title: result.data.name,
+    title: result.name,
     description: summary ? truncate(summary, 160) : undefined,
   };
 }

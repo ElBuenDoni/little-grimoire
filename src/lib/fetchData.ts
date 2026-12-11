@@ -1,4 +1,6 @@
+import { unstable_rethrow } from "next/navigation";
 import z from "zod";
+import { FETCH_TIMEOUT_MS } from "@/lib/constants";
 import type { FetchResult } from "@/types";
 
 export const fetchData = async <T>(
@@ -7,14 +9,21 @@ export const fetchData = async <T>(
 ): Promise<FetchResult<T>> => {
   let res: Response;
   try {
-    res = await fetch(api);
+    res = await fetch(api, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
   } catch (e) {
+    // Let Next.js internal signals (e.g. prerender interruptions) propagate.
+    unstable_rethrow(e);
+    if (e instanceof DOMException && e.name === "TimeoutError") {
+      return {
+        success: false,
+        error: { kind: "timeout", ms: FETCH_TIMEOUT_MS },
+      };
+    }
     return {
       success: false,
       error: {
         kind: "network",
         message: e instanceof Error ? e.message : "Failed to fetch data",
-        error: e,
       },
     };
   }
@@ -25,6 +34,7 @@ export const fetchData = async <T>(
       error: { kind: "http", status: res.status },
     };
   }
+
   let data: unknown;
   try {
     data = await res.json();
@@ -32,9 +42,8 @@ export const fetchData = async <T>(
     return {
       success: false,
       error: {
-        kind: "network",
-        message: e instanceof Error ? e.message : "It's not a valid JSON",
-        error: e,
+        kind: "parse",
+        message: e instanceof Error ? e.message : "Response is not valid JSON",
       },
     };
   }
@@ -43,7 +52,7 @@ export const fetchData = async <T>(
   if (!parsedData.success) {
     return {
       success: false,
-      error: { kind: "validation", error: parsedData.error },
+      error: { kind: "validation", issues: z.prettifyError(parsedData.error) },
     };
   }
   return { success: true, data: parsedData.data };

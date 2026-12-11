@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { levelLabel } from "@/lib/format";
 import { getSpell } from "@/lib/spells";
 import { Fact } from "./Fact";
@@ -11,18 +10,7 @@ export default async function SpellDetailsInfo({
 }) {
   const { id } = await params;
 
-  const result = await getSpell(id);
-  if (!result.success) {
-    if (result.error.kind === "http" && result.error.status === 404) {
-      notFound();
-    }
-    console.error("Error fetching data:", result.error);
-    return (
-      <section className="flex flex-col items-center justify-between p-24">
-        <p>We are having some issues. Please, try again later.</p>
-      </section>
-    );
-  }
+  const data = await getSpell(id);
 
   const {
     name,
@@ -34,7 +22,7 @@ export default async function SpellDetailsInfo({
     concentration,
     casting_time,
     school,
-  } = result.data;
+  } = data;
 
   return (
     <article>
