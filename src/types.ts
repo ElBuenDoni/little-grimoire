@@ -13,8 +13,10 @@ export type SpellDetails = z.infer<typeof spellDetailsSchema>;
 
 export type FetchError =
   | { kind: "http"; status: number }
-  | { kind: "network"; message: string; error?: unknown }
-  | { kind: "validation"; error: z.ZodError };
+  | { kind: "network"; message: string }
+  | { kind: "timeout"; ms: number }
+  | { kind: "parse"; message: string }
+  | { kind: "validation"; issues: string };
 
 export type FetchResult<T> =
   | { success: true; data: T }
